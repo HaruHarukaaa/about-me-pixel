@@ -1,0 +1,916 @@
+
+/* =========================================
+   COLOR PALETTE
+========================================= */
+
+:root {
+    --pink-light: #f9d5e5;
+    --pink: #efa9c3;
+    --pink-dark: #d77f9f;
+
+    --cream: #fff5eb;
+    --lavender: #ddd1f2;
+
+    --brown: #4d3842;
+    --brown-light: #765b67;
+
+    --white: #fffdfb;
+}
+
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--cream);
+
+    color: var(--brown);
+
+    font-family: "Quicksand", sans-serif;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   PIXEL BACKGROUND
+========================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: 0.15;
+
+    background-image:
+        linear-gradient(
+            var(--pink-light) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            var(--pink-light) 1px,
+            transparent 1px
+        );
+
+    background-size: 25px 25px;
+
+    z-index: -2;
+}
+
+
+/* =========================================
+   FLOATING HEARTS
+========================================= */
+
+.pixel-heart {
+    position: fixed;
+
+    color: var(--pink);
+
+    font-family: "Press Start 2P";
+
+    opacity: 0.5;
+
+    pointer-events: none;
+
+    animation: float 4s ease-in-out infinite;
+
+    z-index: -1;
+}
+
+.heart-1 {
+    top: 20%;
+    left: 5%;
+}
+
+.heart-2 {
+    top: 60%;
+    right: 6%;
+
+    animation-delay: 1s;
+}
+
+.heart-3 {
+    bottom: 10%;
+    left: 12%;
+
+    animation-delay: 2s;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding: 18px 8%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    background: rgba(255, 245, 235, 0.92);
+
+    border-bottom: 3px solid var(--pink-light);
+
+    backdrop-filter: blur(10px);
+
+    z-index: 1000;
+}
+
+.logo {
+    font-family: "Press Start 2P";
+
+    font-size: 12px;
+
+    color: var(--pink-dark);
+}
+
+.navbar nav {
+    display: flex;
+
+    gap: 25px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+
+    color: var(--brown);
+
+    font-family: "Press Start 2P";
+
+    font-size: 8px;
+
+    transition: 0.2s;
+}
+
+.navbar nav a:hover {
+    color: var(--pink-dark);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+    min-height: 100vh;
+
+    padding: 150px 10% 80px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 70px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.small-title {
+    color: var(--pink-dark);
+
+    font-family: "Press Start 2P";
+
+    font-size: 9px;
+
+    margin-bottom: 25px;
+
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-family: "Press Start 2P";
+
+    font-size: clamp(35px, 6vw, 65px);
+
+    line-height: 1.5;
+
+    color: var(--brown);
+}
+
+.hero h1 span {
+    color: var(--pink-dark);
+}
+
+.hero-text {
+    max-width: 520px;
+
+    margin-top: 25px;
+
+    color: var(--brown-light);
+
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   PIXEL BUTTON
+========================================= */
+
+.pixel-button {
+    display: inline-block;
+
+    margin-top: 30px;
+
+    padding: 17px 22px;
+
+    background: var(--pink);
+
+    color: var(--brown);
+
+    text-decoration: none;
+
+    font-family: "Press Start 2P";
+
+    font-size: 9px;
+
+    border: 4px solid var(--brown);
+
+    box-shadow: 7px 7px 0 var(--brown);
+
+    transition: 0.2s;
+}
+
+.pixel-button:hover {
+    transform: translate(4px, 4px);
+
+    box-shadow: 3px 3px 0 var(--brown);
+}
+
+
+/* =========================================
+   CHARACTER
+========================================= */
+
+.character-area {
+    position: relative;
+
+    text-align: center;
+}
+
+.pixel-character {
+    width: 230px;
+    height: 230px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: var(--pink-light);
+
+    border: 5px solid var(--brown);
+
+    box-shadow:
+        12px 12px 0 var(--pink-dark);
+
+    font-size: 90px;
+
+    animation: bounce 3s ease-in-out infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.name-tag {
+    margin-top: 20px;
+
+    padding: 10px;
+
+    background: var(--white);
+
+    border: 3px solid var(--brown);
+
+    font-family: "Press Start 2P";
+
+    font-size: 8px;
+}
+
+.sparkle {
+    position: absolute;
+
+    color: var(--pink-dark);
+
+    font-size: 25px;
+
+    animation: sparkle 2s infinite;
+}
+
+.sparkle-1 {
+    top: -25px;
+    right: -20px;
+}
+
+.sparkle-2 {
+    bottom: 50px;
+    left: -35px;
+
+    animation-delay: 1s;
+}
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.section {
+    padding: 100px 10%;
+}
+
+.section-heading {
+    text-align: center;
+
+    margin-bottom: 50px;
+}
+
+.section-heading p {
+    color: var(--pink-dark);
+
+    font-family: "Press Start 2P";
+
+    font-size: 8px;
+
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-family: "Press Start 2P";
+
+    font-size: 25px;
+
+    color: var(--brown);
+}
+
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.about-container {
+    max-width: 900px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr;
+
+    gap: 25px;
+}
+
+.about-card,
+.stats-card {
+    background: var(--white);
+
+    border: 4px solid var(--brown);
+
+    box-shadow: 8px 8px 0 var(--pink);
+}
+
+.about-card {
+    padding: 35px;
+}
+
+.card-label {
+    display: inline-block;
+
+    padding: 7px 10px;
+
+    margin-bottom: 25px;
+
+    background: var(--pink-light);
+
+    font-family: "Press Start 2P";
+
+    font-size: 7px;
+}
+
+.about-card p {
+    margin-bottom: 18px;
+
+    color: var(--brown-light);
+
+    line-height: 1.8;
+}
+
+.about-card strong {
+    color: var(--pink-dark);
+}
+
+
+/* =========================================
+   STATS
+========================================= */
+
+.stats-card {
+    padding: 25px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+.stat {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 15px;
+
+    background: var(--cream);
+
+    border: 2px solid var(--pink-light);
+}
+
+.stat-icon {
+    font-size: 25px;
+
+    color: var(--pink-dark);
+}
+
+.stat small {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-family: "Press Start 2P";
+
+    font-size: 6px;
+
+    color: var(--brown-light);
+}
+
+.stat strong {
+    font-family: "Press Start 2P";
+
+    font-size: 9px;
+}
+
+
+/* =========================================
+   HOBBIES
+========================================= */
+
+.hobbies-section {
+    background: var(--pink-light);
+}
+
+.hobby-grid {
+    max-width: 900px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 30px;
+}
+
+.hobby-card {
+    padding: 35px;
+
+    background: var(--white);
+
+    border: 4px solid var(--brown);
+
+    box-shadow: 8px 8px 0 var(--pink-dark);
+
+    transition: 0.2s;
+}
+
+.hobby-card:hover {
+    transform: translateY(-6px);
+}
+
+.hobby-icon {
+    font-size: 55px;
+
+    margin-bottom: 20px;
+}
+
+.hobby-card h3 {
+    font-family: "Press Start 2P";
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    margin-bottom: 15px;
+}
+
+.hobby-card p {
+    color: var(--brown-light);
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   MUSIC BAR
+========================================= */
+
+.music-bar {
+    display: flex;
+
+    align-items: end;
+
+    gap: 5px;
+
+    height: 35px;
+
+    margin-top: 25px;
+}
+
+.music-bar span {
+    width: 7px;
+
+    background: var(--pink-dark);
+
+    animation: music 0.8s infinite alternate;
+}
+
+.music-bar span:nth-child(1) {
+    height: 15px;
+}
+
+.music-bar span:nth-child(2) {
+    height: 28px;
+
+    animation-delay: 0.2s;
+}
+
+.music-bar span:nth-child(3) {
+    height: 20px;
+
+    animation-delay: 0.4s;
+}
+
+.music-bar span:nth-child(4) {
+    height: 32px;
+
+    animation-delay: 0.6s;
+}
+
+.music-bar span:nth-child(5) {
+    height: 18px;
+
+    animation-delay: 0.8s;
+}
+
+@keyframes music {
+    from {
+        transform: scaleY(0.5);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+}
+
+
+/* =========================================
+   GAME PROGRESS
+========================================= */
+
+.game-progress {
+    margin-top: 25px;
+}
+
+.progress-bar {
+    width: 100%;
+
+    height: 14px;
+
+    background: var(--pink-light);
+
+    border: 3px solid var(--brown);
+}
+
+.progress-bar div {
+    width: 75%;
+
+    height: 100%;
+
+    background: var(--pink-dark);
+}
+
+.game-progress small {
+    display: block;
+
+    margin-top: 8px;
+
+    font-family: "Press Start 2P";
+
+    font-size: 6px;
+}
+
+
+/* =========================================
+   PIXEL BOX
+========================================= */
+
+.pixel-box {
+    max-width: 900px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+}
+
+.pixel-box div {
+    padding: 25px 10px;
+
+    text-align: center;
+
+    background: var(--white);
+
+    border: 3px solid var(--brown);
+
+    box-shadow: 5px 5px 0 var(--pink);
+
+    font-size: 30px;
+}
+
+.pixel-box span {
+    display: block;
+
+    margin-top: 15px;
+
+    font-family: "Press Start 2P";
+
+    font-size: 7px;
+
+    color: var(--brown);
+}
+
+
+/* =========================================
+   CONTACT
+========================================= */
+
+.contact-section {
+    background: var(--lavender);
+}
+
+.contact-card {
+    max-width: 650px;
+
+    margin: auto;
+
+    padding: 40px;
+
+    text-align: center;
+
+    background: var(--white);
+
+    border: 4px solid var(--brown);
+
+    box-shadow: 8px 8px 0 var(--pink-dark);
+}
+
+.contact-card p {
+    margin-bottom: 25px;
+
+    color: var(--brown-light);
+}
+
+.social-links {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.social-links a {
+    padding: 12px 16px;
+
+    background: var(--pink-light);
+
+    color: var(--brown);
+
+    text-decoration: none;
+
+    font-family: "Press Start 2P";
+
+    font-size: 7px;
+
+    border: 3px solid var(--brown);
+
+    transition: 0.2s;
+}
+
+.social-links a:hover {
+    background: var(--pink);
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: var(--brown);
+
+    color: var(--cream);
+}
+
+footer p {
+    font-family: "Press Start 2P";
+
+    font-size: 8px;
+
+    margin-bottom: 12px;
+}
+
+footer small {
+    font-size: 12px;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 8px;
+    }
+
+    .navbar nav {
+        gap: 10px;
+    }
+
+    .navbar nav a {
+        font-size: 6px;
+    }
+
+    .hero {
+        flex-direction: column;
+
+        text-align: center;
+
+        padding-top: 140px;
+    }
+
+    .hero-text {
+        max-width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero-text {
+        font-size: 14px;
+    }
+
+    .character-area {
+        margin-top: 30px;
+    }
+
+    .pixel-character {
+        width: 180px;
+        height: 180px;
+
+        font-size: 70px;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hobby-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pixel-box {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section {
+        padding: 80px 6%;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .navbar nav {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .small-title {
+        font-size: 7px;
+    }
+
+    .section-heading h2 {
+        font-size: 20px;
+    }
+
+    .pixel-box {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .about-card,
+    .hobby-card,
+    .contact-card {
+        padding: 25px;
+    }
+}
+
